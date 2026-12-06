@@ -1,0 +1,1040 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takealot Checkout &amp; Address | takealot.com</title>
+
+  <!-- Meta Pixel Code -->
+  <script async="" src="js/fbevents.js"></script><script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1244405789971679');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1244405789971679&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- UTMify Scripts -->
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod="" data-utmify-prevent-subids="" data-utmify-ignore-iframe="" async="" defer=""></script>
+  <script>
+    window.pixelId = "6b14e0ac21a05c7c9366db43";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script><script async="" defer="" src="js/pixel.js"></script>
+  <!-- End UTMify Scripts -->
+
+  <!-- Paw Royale Stylesheet and Fonts -->
+  <link rel="stylesheet" href="css/styles-BwKsINBK.css" data-precedence="default">
+  <link rel="stylesheet" href="css/pawroyale-styles.css" data-precedence="default">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Chakra+Petch:wght@300;400;500&amp;display=swap" data-precedence="default">
+
+  <style>
+    /* Exact Paw Royale variable bindings */
+    .addr {
+      --addr-scrim: oklch(15% 0 0/.45);
+      --addr-surface: oklch(100% 0 0);
+      --addr-page: oklch(96% 0 0);
+      --addr-soft: oklch(96% 0 0);
+      --addr-line: oklch(88% 0 0);
+      --addr-ink: oklch(20% 0 0);
+      --addr-ink-soft: oklch(42% 0 0);
+      --addr-mute: oklch(62% 0 0);
+      --addr-faint: oklch(75% 0 0);
+      --addr-blue: oklch(52% .12 250);
+      --addr-green: oklch(50% .12 145);
+      --addr-error: oklch(55% .2 27);
+      --addr-shadow: 0 20px 60px -20px oklch(0% 0 0/.25);
+      --addr-g-blue: #4285f4;
+      --addr-g-red: #ea4335;
+      --addr-g-yellow: #fbbc05;
+      --addr-g-green: #34a853;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Floating label state when input has text */
+    .has-val > label {
+      top: 0.25rem !important;
+      transform: translateY(0) !important;
+      font-size: 0.75rem !important;
+      line-height: 1rem !important;
+    }
+
+    /* Spinner animation */
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-custom {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="addr flex min-h-[100dvh] flex-col bg-[var(--addr-page)] text-[var(--addr-ink)]">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-center border-b border-[var(--addr-line)] bg-[var(--addr-surface)] px-14 sm:h-[72px]">
+      <h1 class="truncate text-lg font-bold sm:text-2xl">Add Address</h1>
+      <a aria-label="Close" class="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full hover:bg-[var(--addr-soft)] sm:right-4" href="javascript:void(0)" onclick="if(window.history.length > 1){ window.history.back(); } else { var sp = new URLSearchParams(window.location.search).get('p') || 'combo'; var isCombo = sp === 'combo' || sp === 'kitchen-combo' || sp === 'appliances-combo'; window.location.href = isCombo ? '../i2/index.html' + window.location.search : ((sp === 'laptop-15' || sp === 'laptop') ? 'laptop.html' : 'jbl.html') + window.location.search; }">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-7 w-7" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-3 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-8">
+      <form id="addressForm" novalidate="" class="mx-auto w-full max-w-[680px] rounded-lg bg-[var(--addr-surface)] px-4 pb-10 pt-5 sm:px-7 sm:pb-8 sm:pt-6">
+        <!-- ORDER SUMMARY PREVIEW CARD -->
+        <div id="orderSummaryBox" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 14px;">
+          <img id="summaryImg" src="images/combo-main.jpg" alt="Product" style="width: 60px; height: 60px; object-fit: contain; background: #fff; border-radius: 6px; padding: 4px; border: 1px solid #e5e7eb; flex-shrink: 0;">
+          <div style="flex: 1; min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 3px;">
+              <span id="summaryBadge" style="background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase;">3-in-1 Combo Deal</span>
+              <span style="font-size: 11px; color: #16a34a; font-weight: 700;">✔ FREE Delivery</span>
+            </div>
+            <div id="summaryTitle" style="font-size: 13.5px; font-weight: 700; color: #111827; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3-in-1 Kitchen Combo: Russell Hobbs Digital Air Fryer + Defy 20L Microwave + Mellerware 1.7L Glass Kettle</div>
+            <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 3px;">
+              <span id="summaryPrice" style="font-size: 19px; font-weight: 900; color: #0b6ecb;">R 597</span>
+              <span id="summaryWas" style="font-size: 12px; color: #9ca3af; text-decoration: line-through;">R 1,697</span>
+              <span id="summarySave" style="font-size: 11.5px; color: #dc2626; font-weight: 700;">Save R 1,100 (65% OFF)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Address Type: Residential / Business -->
+        <fieldset class="grid grid-cols-2 gap-2.5 sm:gap-4">
+          <legend class="sr-only">Address type</legend>
+          <label id="type-residential-label" class="flex h-[72px] min-w-0 cursor-pointer items-center gap-3 rounded-[5px] bg-[var(--addr-soft)] px-3 ring-[var(--addr-blue)] transition sm:h-20 sm:px-6 ring-2">
+            <input type="radio" class="h-5 w-5 shrink-0 accent-[var(--addr-blue)]" name="sa-addr-type" value="residential" checked="">
+            <span class="truncate text-base capitalize text-[var(--addr-ink-soft)] sm:text-lg">residential</span>
+          </label>
+          <label id="type-business-label" class="flex h-[72px] min-w-0 cursor-pointer items-center gap-3 rounded-[5px] bg-[var(--addr-soft)] px-3 ring-[var(--addr-blue)] transition sm:h-20 sm:px-6">
+            <input type="radio" class="h-5 w-5 shrink-0 accent-[var(--addr-blue)]" name="sa-addr-type" value="business">
+            <span class="truncate text-base capitalize text-[var(--addr-ink-soft)] sm:text-lg">business</span>
+          </label>
+        </fieldset>
+
+        <!-- Form Fields -->
+        <div class="mt-4 space-y-4 sm:space-y-5">
+          
+          <!-- Recipient Name -->
+          <div class="pt-5">
+            <div id="group-recipientName" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="recipientName" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Recipient Name</label>
+              <input id="recipientName" name="name" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" autocomplete="name" value="">
+            </div>
+            <p id="err-recipientName" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please enter your name</p>
+          </div>
+
+          <!-- Recipient Mobile Number -->
+          <div class="pt-5">
+            <div id="group-recipientPhone" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="recipientPhone" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Recipient Mobile Number</label>
+              <input id="recipientPhone" name="phone" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" type="tel" inputmode="tel" autocomplete="tel" value="">
+              <span class="absolute right-2 top-1/2 -translate-y-1/2" title="Saved with your address in this browser">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info h-5 w-5 fill-[var(--addr-green)] text-[var(--addr-surface)]" aria-label="Saved with your address in this browser">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </span>
+            </div>
+            <p id="err-recipientPhone" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please enter a valid South African phone number</p>
+          </div>
+
+          <!-- Email -->
+          <div class="pt-5">
+            <div id="group-email" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="email" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Email</label>
+              <input id="email" name="email" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" type="email" inputmode="email" autocomplete="email" value="">
+            </div>
+            <div class="mt-1.5 flex items-start justify-between gap-3 text-[13px] text-[var(--addr-mute)]">
+              <span class="min-w-0">Saved with your address in this browser</span>
+            </div>
+            <p id="err-email" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please enter a valid email</p>
+          </div>
+
+          <!-- Street Address -->
+          <div class="pt-5">
+            <div id="group-streetAddress" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="streetAddress" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Street Address</label>
+              <input id="streetAddress" name="address_line" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" autocomplete="address-line1" value="">
+            </div>
+            <div class="mt-1.5 flex items-start justify-between gap-3 text-[13px] text-[var(--addr-mute)]">
+              <span class="min-w-0">Eg. 12 Ridge Street</span>
+              <span class="whitespace-nowrap text-[13px] text-[var(--addr-mute)]">powered by <span class="text-[17px] font-medium tracking-tight"><span style="color:var(--addr-g-blue)">G</span><span style="color:var(--addr-g-red)">o</span><span style="color:var(--addr-g-yellow)">o</span><span style="color:var(--addr-g-blue)">g</span><span style="color:var(--addr-g-green)">l</span><span style="color:var(--addr-g-red)">e</span></span></span>
+            </div>
+            <p id="err-streetAddress" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please enter a street address</p>
+          </div>
+
+          <!-- Complex / Building (Optional) -->
+          <div class="pt-5">
+            <div id="group-complexBuilding" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="complexBuilding" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Complex / Building<span class="ml-1 text-[15px] text-[var(--addr-faint)]">(Optional)</span></label>
+              <input id="complexBuilding" name="complexBuilding" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" autocomplete="address-line2" value="">
+            </div>
+            <div class="mt-1.5 flex items-start justify-between gap-3 text-[13px] text-[var(--addr-mute)]">
+              <span class="min-w-0">Complex or Building Name, unit number or floor</span>
+            </div>
+          </div>
+
+          <!-- Suburb -->
+          <div class="pt-5">
+            <div id="group-suburb" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="suburb" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Suburb</label>
+              <input id="suburb" name="suburb" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" value="">
+            </div>
+            <p id="err-suburb" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please enter a suburb</p>
+          </div>
+
+          <!-- City / Town -->
+          <div class="pt-5">
+            <div id="group-cityTown" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+              <label for="cityTown" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">City / Town</label>
+              <input id="cityTown" name="city" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" autocomplete="address-level2" value="">
+            </div>
+            <p id="err-cityTown" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please enter a city or town</p>
+          </div>
+
+          <!-- Province -->
+          <div class="max-w-[400px]">
+            <div class="pt-5">
+              <div class="relative flex h-14 items-center justify-between border-b-2 border-[var(--addr-line)] px-3 focus-within:border-[var(--addr-ink-soft)]">
+                <label for="province" class="text-[17px] text-[var(--addr-mute)]">Province</label>
+                <span id="provinceDisplay" class="truncate pl-3 text-[17px] text-[var(--addr-blue)]">Select</span>
+                <select id="province" name="province" required="" class="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+                  <option value="" disabled="" selected="">Select</option>
+                  <option value="Eastern Cape">Eastern Cape</option>
+                  <option value="Free State">Free State</option>
+                  <option value="Gauteng">Gauteng</option>
+                  <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                  <option value="Limpopo">Limpopo</option>
+                  <option value="Mpumalanga">Mpumalanga</option>
+                  <option value="Northern Cape">Northern Cape</option>
+                  <option value="North West">North West</option>
+                  <option value="Western Cape">Western Cape</option>
+                </select>
+              </div>
+            </div>
+            <p id="err-province" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Please select a province</p>
+          </div>
+
+          <!-- Postal Code -->
+          <div class="max-w-[300px]">
+            <div class="pt-5">
+              <div id="group-postalCode" class="group relative border-b-2 border-[var(--addr-line)] transition-colors focus-within:border-[var(--addr-ink-soft)] focus-within:bg-[var(--addr-soft)]">
+                <label for="postalCode" class="pointer-events-none absolute left-3 text-[var(--addr-mute)] transition-all top-1/2 -translate-y-1/2 text-[17px] group-focus-within:top-1 group-focus-within:translate-y-0 group-focus-within:text-xs">Postal Code</label>
+                <input id="postalCode" name="postal_code" class="block h-14 w-full min-w-0 bg-transparent px-3 pb-1.5 pt-5 pr-10 text-base text-[var(--addr-ink)] outline-none" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="">
+              </div>
+            </div>
+            <p id="err-postalCode" role="alert" class="mt-1 hidden text-[13px] text-[var(--addr-error)]">Postal code must be 4 digits</p>
+          </div>
+
+        </div>
+
+        <p id="checkoutNotice" class="mt-4 text-center text-xs text-[var(--addr-ink-soft)]">
+          Your contact and delivery details will be sent to Paysa to prefill the checkout.
+        </p>
+        <input type="hidden" name="country" value="South Africa">
+        <a id="paysaCheckoutLink" href="https://www.paysaonline.com/checkout/3-in-1-stainless-kitchen-combo" data-checkout="3-in-1-stainless-kitchen-combo" data-checkout-form="#addressForm" data-lang="en" role="button" class="mx-auto mt-5 flex h-[56px] w-full max-w-[520px] items-center justify-center gap-2 rounded-[35px] bg-[var(--addr-blue)] text-base font-bold text-[var(--addr-surface)] transition-opacity hover:opacity-90 sm:mt-8 sm:h-[68px] sm:text-lg">
+          Continue to Secure Checkout
+        </a>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    // --- Parse URL parameters ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const productSlug = urlParams.get('p') || 'combo';
+    const isLaptop = (productSlug === 'laptop-15' || productSlug === 'laptop');
+    const isIphoneBundle = (productSlug === 'iphone-16' || productSlug === 'iphone16' || productSlug === 'iphone' || productSlug === 'apple-bundle');
+    const isLaundryBundle = (productSlug === 'laundry-bundle' || productSlug === 'dishwasher-bundle');
+    const isFridge = (productSlug === 'fridge' || productSlug === 'hisense-fridge');
+    const isWashingMachine = (!isLaundryBundle && (productSlug === 'washing-machine' || productSlug === 'wm' || productSlug === 'hisense-wm'));
+    const isElektraCombo = (productSlug === 'elektra-combo' || productSlug === 'elektra');
+    const isCombo = (!isElektraCombo && (productSlug === 'combo' || productSlug === 'kitchen-combo' || productSlug === 'appliances-combo'));
+    const paysaCheckoutLink = document.getElementById('paysaCheckoutLink');
+    if (!isCombo) {
+      paysaCheckoutLink.hidden = true;
+      paysaCheckoutLink.removeAttribute('data-checkout');
+      document.getElementById('checkoutNotice').textContent = 'Paysa checkout is not configured for this product.';
+    }
+    const isPopcorn = (productSlug === 'popcorn-machine' || productSlug === 'popcorn');
+    const isDeepFryer = (productSlug === 'deep-fryer' || productSlug === 'fryer');
+    const isTv = (productSlug === 'tv' || productSlug === 'hisense-tv' || productSlug === 'qled-tv' || productSlug === 'hisense-55');
+    const isPs5 = (productSlug === 'ps5' || productSlug === 'playstation' || productSlug === 'ps5-slim');
+    const isStarlink = (productSlug === 'starlink' || productSlug === 'starlink-kit' || productSlug === 'starlink-v4' || productSlug === 'starlink-gen3');
+    let basePrice = 597;
+    let doublePrice = 999;
+    let bumpPrice = 47;
+    let bump2Price = 147;
+    let productTitle = '3-in-1 Kitchen Combo: Russell Hobbs Digital Air Fryer + Defy 20L Microwave + Mellerware 1.7L Glass Kettle';
+    let productImg = 'images/combo-main.jpg';
+    let wasPrice = 'R 1,697';
+    let saveText = 'Save R 1,100 (65% OFF)';
+
+    if (isStarlink) {
+      basePrice = 799;
+      doublePrice = 1299;
+      bumpPrice = 47;
+      productTitle = 'Starlink Standard Kit V4 (Gen 3) High-Speed Satellite Internet + Wi-Fi 6 Router';
+      productImg = '/images/starlink-main.jpg';
+      wasPrice = 'R 9,999';
+      saveText = 'Save R9,200 (92%)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black Friday Deal';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Starlink Pack: Storm Surge Guard + Waterproof Seals + 2-Yr Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Includes heavy-duty load-shedding surge protector + weatherproof RJ45 silicone seals + 24-month accidental dish & router replacement warranty.';
+      if (bump2Title) bump2Title.innerHTML = '📡 Load-Shedding 12V DC Power Backup Kit + Heavy-Duty Wall/Roof Pivot Mount';
+      if (bump2Desc) bump2Desc.textContent = '82% OFF Same-Box Add-On: Keep Starlink running smoothly off any 12V battery/inverter during blackouts + anodized steel roof/wall pivot bracket (Worth R 899) for only +R 147!';
+    } else if (isPs5) {
+      basePrice = 997;
+      doublePrice = 1597;
+      bumpPrice = 67;
+      bump2Price = 97;
+      productTitle = 'Sony PlayStation 5 Slim 1TB (Disc Edition) + 2x DualSense + BONUS GTA 6 Physical Disc & FC 26';
+      productImg = '/images/ps5-main.jpg';
+      wasPrice = 'R 13,999';
+      saveText = 'Save R13,002 (92%)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const qtySaveBadge = document.getElementById('qtyOpt2SaveBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = '+ BONUS GTA 6 DISC';
+      if (qtySaveBadge) qtySaveBadge.textContent = 'MOST POPULAR · SAVE R 397';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP PS5 Pack: DualSense Fast-Charge Dock + Surge Guard + 3-Yr Console Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 67';
+      if (bumpDesc) bumpDesc.textContent = 'Includes dual-controller USB-C fast charging dock + load-shedding surge protector + 36-month accidental console & controller replacement warranty.';
+      if (bump2Title) bump2Title.innerHTML = '🎧 Add Sony PULSE 3D Wireless Gaming Headset + 8K HDMI 2.1 Cable';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = '89% OFF Gamer Add-On: Play GTA 6 & FC 26 in Tempest 3D Audio with the official Sony PULSE 3D Wireless Headset + Ultra-High-Speed 8K HDMI 2.1 Cable (Worth R 1,899) inside your same box!';
+    } else if (isLaptop) {
+      basePrice = 999;
+      doublePrice = 1599;
+      bumpPrice = 47;
+      productTitle = '15.6" Full HD Laptop – Intel N5095 | 16GB RAM | 256GB SSD | Windows 11 Pro';
+      productImg = '/images/laptop-15-main.jpg';
+      wasPrice = 'R 4,499';
+      saveText = 'Save 78%';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black November';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Laptop Bundle: Wireless Mouse + Padded Bag + 2-Yr Screen Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Includes wireless optical mouse + 15.6" shockproof carry sleeve + 24-month accidental screen & liquid damage replacement guarantee.';
+      if (bump2Title) bump2Title.innerHTML = '🎒 Add Anti-Theft Laptop Backpack + 10-in-1 USB-C Hub';
+      if (bump2Desc) bump2Desc.textContent = '79% OFF Work-From-Anywhere Kit: Water-resistant padded 15.6" USB backpack + aluminum HDMI/USB-C hub in the same parcel (Worth R 799)!';
+    } else if (isIphoneBundle) {
+      basePrice = 1997;
+      doublePrice = 3497;
+      bumpPrice = 67;
+      bump2Price = 97;
+      productTitle = 'Apple iPhone 16 (128GB) + Apple Watch SE3 Bundle';
+      productImg = '/images/iphone-16-main.jpg';
+      wasPrice = 'R 22,048';
+      saveText = 'Save R20,051 (91% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const qtySaveBadge = document.getElementById('qtyOpt2SaveBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Last Day · Save R20,051';
+      if (qtySaveBadge) qtySaveBadge.textContent = 'MOST POPULAR · SAVE R 497';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP AppleCare & Armour Pack: MagSafe Case + 9H Glass + 2-Yr Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 67';
+      if (bumpDesc) bumpDesc.textContent = 'Includes crystal MagSafe drop-proof case + 9H tempered screen guard for iPhone 16 & Watch SE3 + 24-month accidental screen cover.';
+      if (bump2Title) bump2Title.innerHTML = '🎧 Add Official Apple 20W USB-C Fast Adapter + AirPods (3rd Gen) Promo Pack';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = '94% OFF Same-Box Add-On: Genuine 20W fast charging plug + wireless AirPods (3rd Gen) packed inside your courier box (Worth R 2,999)!';
+    } else if (isLaundryBundle) {
+      basePrice = 1999;
+      doublePrice = 3499;
+      bumpPrice = 67;
+      bump2Price = 97;
+      productTitle = 'Hisense Laundry & Dishwasher Bundle (14kg Top Loader + 13-Place Dishwasher)';
+      productImg = '/images/laundry-bundle-main.jpg';
+      wasPrice = 'R 11,997';
+      saveText = 'Save R9,998 (83% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const qtySaveBadge = document.getElementById('qtyOpt2SaveBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Last Day · Save R9,998';
+      if (qtySaveBadge) qtySaveBadge.textContent = 'MOST POPULAR · SAVE R 499';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Bundle Pack: Dual Surge Guard + Braided Hoses + 5-Yr Motor Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 67';
+      if (bumpDesc) bumpDesc.textContent = 'Protects both your Hisense Top Loader & Dishwasher against load-shedding surges + includes braided steel inlet hoses & 5-yr replacement warranty.';
+      if (bump2Title) bump2Title.innerHTML = '🧼 Add 6-Month Skip Detergent + Finish Quantum Dishwasher Mega Pack';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = '85% OFF Same-Truck Add-On: Full 6-month laundry washing powder + Finish Dishwasher tablets + salt & rinse aid (Worth R 699)!';
+    } else if (isPopcorn) {
+      basePrice = 867;
+      doublePrice = 1497;
+      bumpPrice = 47;
+      bump2Price = 97;
+      productTitle = 'Takealot Commercial Popcorn Machine (8oz Stainless Kettle, Red & Steel)';
+      productImg = '/images/popcorn-machine-main.jpg';
+      wasPrice = 'R 1,797';
+      saveText = 'Save R930 (52% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black November';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Catering Protection: Voltage Surge Guard + Spare 8oz Heating Kit';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Includes heavy-duty load-shedding surge adapter + spare halogen warmer bulb + 2-year commercial kettle warranty.';
+      if (bump2Title) bump2Title.innerHTML = '🍿 Add 50x Cinema Popcorn Boxes + 5kg Gourmet Butter Kernel Pack';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = 'Start selling on Day 1! 50x striped theatre boxes + 5kg mushroom popping kernels + golden butter seasoning oil (Worth R 599)!';
+    } else if (isElektraCombo) {
+      basePrice = 597;
+      doublePrice = 997;
+      bumpPrice = 47;
+      bump2Price = 97;
+      productTitle = 'Elektra Premium 4-in-1 Kitchen Combo (Air Fryer 6L + Kettle + Toaster + Blender)';
+      productImg = '/images/elektra-combo-main.jpg';
+      wasPrice = 'R 2,999';
+      saveText = 'Save R2,402 (80% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = '4-in-1 Elektra Deal';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Kitchen Protection: 4-Way Surge Strip + 3-Yr Full Replacement Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Protect all 4 Elektra appliances at once with a 4-way load-shedding surge strip + 36-month instant replacement cover.';
+      if (bump2Title) bump2Title.innerHTML = '🍟 Add 100x Air Fryer Parchment Liners + 5-Piece Knife Set & Chopping Board';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = 'Clean-Free Kitchen Add-On: 100x disposable non-stick liners for your 6L Air Fryer + 5-pc matte black chef knife set (Worth R 549)!';
+    } else if (isDeepFryer) {
+      basePrice = 790;
+      doublePrice = 1390;
+      bumpPrice = 47;
+      bump2Price = 97;
+      productTitle = 'Double Tank Electric Deep Fryer (2-Basket Stainless Steel Commercial)';
+      productImg = '/images/deep-fryer-main.jpg';
+      wasPrice = 'R 2,499';
+      saveText = 'Save R1,709 (68% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black November';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Commercial Guard: Dual Load-Shedding Surge Plug + 3-Yr Element Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Dual 16A surge protection for twin heating heads + 36-month thermostat & heating coil replacement cover.';
+      if (bump2Title) bump2Title.innerHTML = '🍟 Add 2x Extra Heavy-Duty Wire Baskets + Oil Skimmer & Stainless Tongs Pack';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = 'Commercial Prep Pack: Keep 2 spare frying baskets pre-loaded for zero rush-hour wait + fine oil mesh skimmer & steel tongs (Worth R 650)!';
+    } else if (isFridge) {
+      basePrice = 999;
+      doublePrice = 1599;
+      bumpPrice = 47;
+      productTitle = 'Hisense 263L Bottom Freezer Fridge with Water Dispenser - Black Glass';
+      productImg = '/images/fridge-main.jpg';
+      wasPrice = 'R 5,799';
+      saveText = 'Save R4,800 (83% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black Friday Deal';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Appliance Protection: Surge Guard Plug + 5-Yr Compressor Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Includes heavy-duty load-shedding surge protector plug + White-Glove kitchen placement + 5-year full replacement guarantee.';
+      if (bump2Title) bump2Title.innerHTML = '🎁 Add Mellerware 1.7L Glass Kettle + Surge Protector Kit (Worth R 699)';
+      if (bump2Desc) bump2Desc.textContent = '79% OFF Clearance Add-On: Include a brand-new Mellerware 1.7L Cordless LED Glass Kettle + Multi-Plug Surge Adapter in your same courier van!';
+    } else if (isWashingMachine) {
+      basePrice = 999;
+      doublePrice = 1599;
+      bumpPrice = 67;
+      bump2Price = 97;
+      productTitle = 'Hisense 14kg Top Loader Washing Machine - Premium Black';
+      productImg = '/images/hisense-wm.jpg';
+      wasPrice = 'R 4,899';
+      saveText = 'Save 80%';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const qtySaveBadge = document.getElementById('qtyOpt2SaveBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2PriceLabel = document.getElementById('bump2PriceLabel');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black Friday Deal';
+      if (qtySaveBadge) qtySaveBadge.textContent = 'MOST POPULAR · SAVE R 399';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Laundry Pack: Anti-Vibration Feet + Surge Plug + 5-Yr Motor Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 67';
+      if (bumpDesc) bumpDesc.textContent = 'Includes 4x shock-absorbing anti-vibration feet + load-shedding surge plug + 5-year full motor & drum replacement warranty.';
+      if (bump2Title) bump2Title.innerHTML = '🛡️ Heavy-Duty Waterproof UV Cover + Stainless Braided Hose Kit';
+      if (bump2PriceLabel) bump2PriceLabel.textContent = '+ R 97';
+      if (bump2Desc) bump2Desc.textContent = '86% OFF Same-Truck Add-On: Outdoor/balcony waterproof UV dust cover + leak-proof stainless braided inlet hose (Worth R 699) shipped FREE inside your washer!';
+    } else if (isCombo) {
+      basePrice = 597;
+      doublePrice = 999;
+      bumpPrice = 47;
+      productTitle = '3-in-1 Kitchen Combo: Russell Hobbs Digital Air Fryer + Defy 20L Microwave + Mellerware 1.7L Glass Kettle';
+      productImg = 'images/combo-main.jpg';
+      wasPrice = 'R 1,697';
+      saveText = 'Save R 1,100 (65% OFF)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = '3-in-1 Combo Deal';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP Kitchen Protection: 4-Way Surge Guard + 3-Yr Full Replacement Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Includes heavy-duty 4-way load-shedding surge protector adapter for all 3 appliances + 3-year instant replacement warranty.';
+      if (bump2Title) bump2Title.innerHTML = '🥪 Add Russell Hobbs 2-Slice Steel Toaster + 1.5L Glass Blender';
+      if (bump2Desc) bump2Desc.textContent = 'Complete 5-in-1 Kitchen Set: Add the matching Russell Hobbs 2-Slice Toaster + Mellerware 1.5L Glass Jug Blender (Worth R 999) inside the same box!';
+    } else if (isTv) {
+      basePrice = 1597;
+      doublePrice = 2497;
+      bumpPrice = 47;
+      productTitle = 'Hisense 55" Q6Q QLED 4K Smart TV + HS2100 Soundbar with Wireless Subwoofer Bundle';
+      productImg = '/images/tv-main.jpg';
+      wasPrice = 'R 12,999';
+      saveText = 'Save R11,402 (88%)';
+      const summaryBadge = document.getElementById('summaryBadge');
+      const bumpTitle = document.getElementById('bumpTitle');
+      const bumpPriceLabel = document.getElementById('bumpPriceLabel');
+      const bumpDesc = document.getElementById('bumpDesc');
+      const bump2Title = document.getElementById('bump2Title');
+      const bump2Desc = document.getElementById('bump2Desc');
+      if (summaryBadge) summaryBadge.textContent = 'Black Friday Deal';
+      if (bumpTitle) bumpTitle.innerHTML = '⚡ VIP TV Bundle: Swivel Wall Mount Bracket + Surge Guard + 4-Yr Screen Cover';
+      if (bumpPriceLabel) bumpPriceLabel.textContent = '+ R 47';
+      if (bumpDesc) bumpDesc.textContent = 'Includes heavy-duty steel tilt & swivel wall mount bracket + load-shedding surge protector + 4-year accidental screen damage cover.';
+      if (bump2Title) bump2Title.innerHTML = '🔌 Add 8K Gold HDMI 2.1 Cable + Smart LED Backlight Kit';
+      if (bump2Desc) bump2Desc.textContent = '79% OFF Cinema Kit: Ultra-High-Speed 8K HDMI 2.1 Braided Cable + Synced TV Ambient LED Backlight Strip (Worth R 699) inside your TV crate!';
+    } else if (productSlug === 'jbl-boombox-3') {
+      basePrice = 297;
+      doublePrice = 497;
+      bumpPrice = 37;
+      productTitle = 'JBL Boombox 3 Portable Bluetooth Speaker - Black';
+      productImg = '/images/jbl-boombox-3-main.jpg';
+      wasPrice = 'R 8,999';
+      saveText = 'Save 97%';
+    } else if (productSlug === 'jbl-partybox-520') {
+      basePrice = 799;
+      doublePrice = 1297;
+      productTitle = 'JBL PartyBox 520 Portable Battery-Powered Party Speaker - Black With 2 JBL Wireless Microphones';
+      productImg = '/images/jbl-partybox-520-main.png';
+      wasPrice = 'R 18,999';
+      saveText = 'Save 95%';
+    } else if (productSlug === 'jbl-flip-6') {
+      basePrice = 197;
+      doublePrice = 347;
+      productTitle = 'JBL Flip 6 Portable Waterproof Bluetooth Speaker - Black';
+      productImg = '/images/jbl-flip-6-main.jpg';
+      wasPrice = 'R 2,999';
+      saveText = 'Save 93%';
+    }
+
+    const summaryImg = document.getElementById('summaryImg');
+    const summaryTitle = document.getElementById('summaryTitle');
+    const summaryPrice = document.getElementById('summaryPrice');
+    const summaryWas = document.getElementById('summaryWas');
+    const summarySave = document.getElementById('summarySave');
+    if (summaryImg) summaryImg.src = productImg;
+    if (summaryTitle) summaryTitle.textContent = productTitle;
+    if (summaryPrice) summaryPrice.textContent = 'R ' + basePrice;
+    if (summaryWas) summaryWas.textContent = wasPrice;
+    if (summarySave) summarySave.textContent = saveText;
+
+    // Collect all UTM and query params + persistent storage + _fbp / _fbc helpers
+    const utmParams = {};
+    for (const [key, value] of urlParams.entries()) {
+      utmParams[key] = value;
+    }
+
+    function getCookieVal(name) {
+      const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function getLiveUtmParams() {
+      const merged = {};
+      const smartAssign = (target, srcObj) => {
+        if (!srcObj || typeof srcObj !== 'object') return;
+        Object.entries(srcObj).forEach(([k, rawV]) => {
+          if (rawV === null || rawV === undefined) return;
+          const v = String(rawV).trim();
+          if (!v) return;
+          const prev = target[k];
+          if ((k === 'utm_source' || k === 'src' || k === 'sck' || k === 'xcod') && typeof prev === 'string' && prev.includes('jLj') && !v.includes('jLj')) {
+            return;
+          }
+          if (k === 'utm_content' && typeof prev === 'string' && prev.includes('::') && !v.includes('::')) {
+            return;
+          }
+          target[k] = v;
+        });
+      };
+      try {
+        const cookieRaw = getCookieVal('takealot_utms');
+        if (cookieRaw) smartAssign(merged, JSON.parse(cookieRaw));
+      } catch (_) {}
+      try {
+        const storedRaw = localStorage.getItem('takealot_tracking_params') || sessionStorage.getItem('takealot_tracking_params');
+        if (storedRaw) smartAssign(merged, JSON.parse(storedRaw));
+      } catch (_) {}
+      smartAssign(merged, utmParams);
+      try {
+        const liveSearch = new URLSearchParams(window.location.search);
+        const liveObj = {};
+        for (const [k, v] of liveSearch.entries()) liveObj[k] = v;
+        smartAssign(merged, liveObj);
+      } catch (_) {}
+
+      // Recover fbclid from utm_content::fbclid:: or _fbc if missing
+      if (!merged.fbclid && typeof merged.utm_content === 'string' && merged.utm_content.includes('::')) {
+        const parts = merged.utm_content.split('::').filter(Boolean);
+        if (parts.length >= 2) merged.fbclid = parts[parts.length - 1];
+      }
+      if (!merged.fbclid) {
+        const fbcRaw = getCookieVal('_fbc') || localStorage.getItem('_fbc') || localStorage.getItem('takealot_fbc') || '';
+        if (fbcRaw && fbcRaw.startsWith('fb.')) {
+          const fParts = fbcRaw.split('.');
+          if (fParts.length >= 4) merged.fbclid = fParts.slice(3).join('.');
+        }
+      }
+
+      // Check if UTMify pixel stored lead ID in localStorage('lead') or in existing params
+      let leadId = null;
+      try {
+        const leadRaw = localStorage.getItem('lead');
+        if (leadRaw) {
+          const leadObj = JSON.parse(leadRaw);
+          const cand = leadObj && (leadObj._id || leadObj.id);
+          if (cand && /^[0-9a-f]{24}$/i.test(cand)) leadId = cand;
+        }
+      } catch (_) {}
+      if (!leadId) {
+        for (const k of ['utm_source', 'src', 'sck', 'xcod']) {
+          const m = String(merged[k] || '').match(/jLj([0-9a-f]{24})/i);
+          if (m && m[1]) { leadId = m[1]; break; }
+        }
+      }
+
+      if (leadId) {
+        const baseSrc = ((merged.utm_source || (merged.utm_campaign || merged.fbclid ? 'FB' : 'organic')).split(/jLj/i)[0] || 'FB').trim();
+        merged.utm_source = `${baseSrc}jLj${leadId}`;
+        const baseContent = merged.utm_content ? String(merged.utm_content).split('::')[0] : '';
+        const subId = `${merged.utm_source}hQwK21wXxR${merged.utm_campaign || ''}hQwK21wXxR${merged.utm_medium || ''}hQwK21wXxR${baseContent}hQwK21wXxR${merged.utm_term || ''}`;
+        if (!merged.src || !String(merged.src).includes('jLj')) merged.src = subId;
+        if (!merged.sck || !String(merged.sck).includes('jLj')) merged.sck = subId;
+        if (!merged.xcod || !String(merged.xcod).includes('jLj')) merged.xcod = subId;
+      }
+
+      if (merged.fbclid && merged.utm_content && !String(merged.utm_content).includes('::')) {
+        merged.utm_content = `${merged.utm_content}::${merged.fbclid}::`;
+      }
+
+      merged.src = merged.src || merged.xcod || merged.sck || null;
+      merged.sck = merged.sck || merged.xcod || merged.src || null;
+      try {
+        localStorage.setItem('takealot_tracking_params', JSON.stringify(merged));
+        sessionStorage.setItem('takealot_tracking_params', JSON.stringify(merged));
+      } catch (_) {}
+      return merged;
+    }
+
+    function getFbp() {
+      let v = getCookieVal('_fbp') || sessionStorage.getItem('_fbp') || localStorage.getItem('_fbp');
+      if (!v) {
+        v = 'fb.1.' + Date.now() + '.' + Math.floor(1000000000 + Math.random() * 9000000000);
+      }
+      try {
+        sessionStorage.setItem('_fbp', v);
+        localStorage.setItem('_fbp', v);
+        if (!getCookieVal('_fbp')) {
+          document.cookie = '_fbp=' + v + '; path=/; max-age=7776000; SameSite=Lax';
+        }
+      } catch (_) {}
+      return v;
+    }
+
+    function getFbc() {
+      let v = getCookieVal('_fbc') || sessionStorage.getItem('_fbc') || localStorage.getItem('_fbc');
+      if (!v) {
+        const liveUtms = getLiveUtmParams();
+        let clid = liveUtms.fbclid || sessionStorage.getItem('fbclid') || localStorage.getItem('fbclid') || null;
+        if (!clid && typeof liveUtms.utm_content === 'string' && liveUtms.utm_content.includes('::')) {
+          const parts = liveUtms.utm_content.split('::').filter(Boolean);
+          if (parts.length >= 2) clid = parts[parts.length - 1];
+        }
+        if (clid) {
+          v = 'fb.1.' + Date.now() + '.' + clid;
+        }
+      }
+      if (v) {
+        try {
+          sessionStorage.setItem('_fbc', v);
+          localStorage.setItem('_fbc', v);
+          if (!getCookieVal('_fbc')) {
+            document.cookie = '_fbc=' + v + '; path=/; max-age=7776000; SameSite=Lax';
+          }
+        } catch (_) {}
+      }
+      return v || null;
+    }
+    // Initialize tracking persistence immediately on checkout load
+    getLiveUtmParams();
+    getFbp();
+    getFbc();
+
+    // --- Radio button toggle for Residential / Business ---
+    const resRadio = document.querySelector('input[name="sa-addr-type"][value="residential"]');
+    const busRadio = document.querySelector('input[name="sa-addr-type"][value="business"]');
+    const resLabel = document.getElementById('type-residential-label');
+    const busLabel = document.getElementById('type-business-label');
+
+    function updateAddrType() {
+      if (resRadio && resRadio.checked) {
+        resLabel.classList.add('ring-2');
+        busLabel.classList.remove('ring-2');
+      } else if (busRadio && busRadio.checked) {
+        busLabel.classList.add('ring-2');
+        resLabel.classList.remove('ring-2');
+      }
+    }
+    if (resRadio) resRadio.addEventListener('change', updateAddrType);
+    if (busRadio) busRadio.addEventListener('change', updateAddrType);
+
+    // --- Province Select update ---
+    const provSelect = document.getElementById('province');
+    const provDisplay = document.getElementById('provinceDisplay');
+    if (provSelect && provDisplay) {
+      provSelect.addEventListener('change', function () {
+        if (this.value) {
+          provDisplay.textContent = this.value;
+          provDisplay.classList.remove('text-[var(--addr-blue)]');
+          provDisplay.classList.add('text-[var(--addr-ink)]');
+          hideError('province');
+        } else {
+          provDisplay.textContent = 'Select';
+          provDisplay.classList.add('text-[var(--addr-blue)]');
+          provDisplay.classList.remove('text-[var(--addr-ink)]');
+        }
+      });
+    }
+
+    // --- Floating labels logic ---
+    const inputIds = ['recipientName', 'recipientPhone', 'email', 'streetAddress', 'complexBuilding', 'suburb', 'cityTown', 'postalCode'];
+    inputIds.forEach(id => {
+      const input = document.getElementById(id);
+      const group = document.getElementById('group-' + id);
+      if (!input || !group) return;
+
+      const updateState = () => {
+        if (input.value && input.value.trim().length > 0) {
+          group.classList.add('has-val');
+        } else {
+          group.classList.remove('has-val');
+        }
+      };
+
+      input.addEventListener('input', updateState);
+      input.addEventListener('change', updateState);
+      input.addEventListener('focus', () => hideError(id));
+      updateState();
+    });
+
+    // --- Validation & Error handling ---
+    function showError(fieldId, msg) {
+      const errEl = document.getElementById('err-' + fieldId);
+      if (errEl) {
+        if (msg) errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      }
+      const group = document.getElementById('group-' + fieldId);
+      if (group) {
+        group.classList.add('border-[var(--addr-error)]');
+      }
+    }
+
+    function hideError(fieldId) {
+      const errEl = document.getElementById('err-' + fieldId);
+      if (errEl) {
+        errEl.classList.add('hidden');
+      }
+      const group = document.getElementById('group-' + fieldId);
+      if (group) {
+        group.classList.remove('border-[var(--addr-error)]');
+      }
+    }
+
+    function validate() {
+      let isValid = true;
+      let firstErrorEl = null;
+
+      const name = document.getElementById('recipientName').value.trim();
+      if (!name) {
+        showError('recipientName', 'Please enter your name');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('recipientName');
+      } else {
+        hideError('recipientName');
+      }
+
+      const phone = document.getElementById('recipientPhone').value.trim();
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (!phone || phoneDigits.length < 9) {
+        showError('recipientPhone', 'Please enter a valid South African phone number');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('recipientPhone');
+      } else {
+        hideError('recipientPhone');
+      }
+
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        showError('email', 'Please enter a valid email');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('email');
+      } else {
+        hideError('email');
+      }
+
+      const street = document.getElementById('streetAddress').value.trim();
+      if (!street) {
+        showError('streetAddress', 'Please enter a street address');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('streetAddress');
+      } else {
+        hideError('streetAddress');
+      }
+
+      const suburb = document.getElementById('suburb').value.trim();
+      if (!suburb) {
+        showError('suburb', 'Please enter a suburb');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('suburb');
+      } else {
+        hideError('suburb');
+      }
+
+      const city = document.getElementById('cityTown').value.trim();
+      if (!city) {
+        showError('cityTown', 'Please enter a city or town');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('cityTown');
+      } else {
+        hideError('cityTown');
+      }
+
+      const province = document.getElementById('province').value;
+      if (!province) {
+        showError('province', 'Please select a province');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('province');
+      } else {
+        hideError('province');
+      }
+
+      const postal = document.getElementById('postalCode').value.trim();
+      if (!postal || postal.length < 4) {
+        showError('postalCode', 'Postal code must be 4 digits');
+        isValid = false;
+        if (!firstErrorEl) firstErrorEl = document.getElementById('postalCode');
+      } else {
+        hideError('postalCode');
+      }
+
+      if (firstErrorEl) {
+        firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstErrorEl.focus();
+      }
+
+      return isValid;
+    }
+
+    // --- Address draft restore and URL prefill ---
+    const DRAFT_KEY = 'takealot_draft_order';
+
+    function getFormDraftData() {
+      return {
+        name: (document.getElementById('recipientName')?.value || '').trim(),
+        phone: (document.getElementById('recipientPhone')?.value || '').trim(),
+        email: (document.getElementById('email')?.value || '').trim(),
+        street: (document.getElementById('streetAddress')?.value || '').trim(),
+        complex: (document.getElementById('complexBuilding')?.value || '').trim(),
+        suburb: (document.getElementById('suburb')?.value || '').trim(),
+        city: (document.getElementById('cityTown')?.value || '').trim(),
+        province: (document.getElementById('province')?.value || '').trim(),
+        postal: (document.getElementById('postalCode')?.value || '').trim(),
+        productSlug: productSlug
+      };
+    }
+
+    function saveAddressDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormDraftData()));
+      } catch (err) {
+        console.error('[Address draft save]', err);
+      }
+    }
+
+    (function hydrateAddressFields() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}') || {}; } catch (_) {}
+      const pick = (keys, fallback) => {
+        for (const k of keys) {
+          const val = urlParams.get(k);
+          if (val && val.trim()) return val.trim();
+        }
+        return (typeof fallback === 'string' && fallback.trim()) ? fallback.trim() : '';
+      };
+      const fieldMap = {
+        recipientName: pick(['name', 'customer_name'], saved.name),
+        recipientPhone: pick(['phone', 'customer_phone', 'whatsapp'], saved.phone),
+        email: pick(['email', 'customer_email'], saved.email),
+        streetAddress: pick(['street', 'address'], saved.street),
+        complexBuilding: pick(['complex'], saved.complex),
+        suburb: pick(['suburb'], saved.suburb),
+        cityTown: pick(['city'], saved.city),
+        postalCode: pick(['postal', 'postal_code', 'zip'], saved.postal)
+      };
+      const provVal = pick(['province'], saved.province);
+      const userEdited = {};
+
+      function applyHydratedValues() {
+        Object.entries(fieldMap).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && val && !userEdited[id] && !String(el.value || '').trim()) {
+            el.value = val;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        });
+        if (provVal && provSelect && !userEdited.province && !provSelect.value) {
+          for (const opt of provSelect.options) {
+            if (opt.value.toLowerCase() === provVal.toLowerCase()) {
+              provSelect.value = opt.value;
+              provSelect.dispatchEvent(new Event('change', { bubbles: true }));
+              break;
+            }
+          }
+        }
+      }
+
+      applyHydratedValues();
+      window.addEventListener('load', applyHydratedValues);
+      // Guard against third-party scripts (e.g. UTMify pixel) resetting empty lead fields asynchronously
+      setTimeout(applyHydratedValues, 500);
+      setTimeout(applyHydratedValues, 1500);
+      setTimeout(applyHydratedValues, 3000);
+
+      ['recipientName', 'recipientPhone', 'email', 'streetAddress', 'complexBuilding', 'suburb', 'cityTown', 'postalCode'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', function (ev) {
+            if (ev && ev.isTrusted) {
+              userEdited[id] = true;
+              saveAddressDraft();
+            }
+          });
+        }
+      });
+      if (provSelect) {
+        provSelect.addEventListener('change', function (ev) {
+          if (ev && ev.isTrusted) {
+            userEdited.province = true;
+            saveAddressDraft();
+          }
+        });
+      }
+    })();
+
+    // Handle Form Submit
+    const form = document.getElementById('addressForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!isCombo || !validate()) return;
+
+      paysaCheckoutLink.click();
+    });
+
+    window.addEventListener('click', function (e) {
+      const target = e.target;
+      const checkoutLink = target instanceof Element ? target.closest('#paysaCheckoutLink') : null;
+      if (!checkoutLink) return;
+
+      if (!isCombo || !validate()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+
+      try {
+        const draft = getFormDraftData();
+        const phoneDigits = draft.phone.replace(/\D/g, '');
+        const internationalPhone = draft.phone.trim().startsWith('+')
+          ? '+' + phoneDigits
+          : phoneDigits.startsWith('00')
+            ? '+' + phoneDigits.slice(2)
+            : phoneDigits.startsWith('27')
+              ? '+' + phoneDigits
+              : '+27' + phoneDigits.replace(/^0/, '');
+        const addressLine = [draft.street, draft.complex, draft.suburb, draft.province].filter(Boolean).join(', ');
+
+        checkoutLink.setAttribute('data-phone', internationalPhone);
+        checkoutLink.setAttribute('data-address-line', addressLine);
+
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } catch (err) {
+        console.error('[Address draft save]', err);
+      }
+    }, true);
+  </script>
+
+  <script src="https://paysaonline.com/embed.js" data-base="https://www.paysaonline.com" defer></script>
+
+</body></html>
