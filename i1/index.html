@@ -433,7 +433,7 @@
         'combo': {
           title: '3-in-1 Stainless Kitchen Combo',
           image: 'images/combo-main.jpg',
-          target: '/combo',
+          target: '/i2/index.html?p=combo',
           bullets: [
             'Russell Hobbs Digital Air Fryer',
             'Defy 20L Digital Mirror Microwave',
@@ -557,7 +557,7 @@
         'starlink': '/starlink-kit',
         'ps5': '/playstation',
         'tv': '/tv',
-        'combo': '/combo',
+        'combo': '/i2/index.html?p=combo',
         'fridge': '/fridge',
         'washing-machine': '/washing-machine',
         'laptop-15': '/laptop',
@@ -574,11 +574,11 @@
         const match = path.match(/^\/(?:offer|pre|go|presell)\/([^/?#]+)$/i);
         if (match && match[1]) return decodeURIComponent(match[1]).trim().toLowerCase().replace(/_/g, '-');
 
-        return 'laptop';
+        return 'combo';
       }
 
       function normalizeAssetPath(src) {
-        if (!src) return '/images/laptop-15-main.jpg';
+        if (!src) return 'images/combo-main.jpg';
         if (/^https?:\/\//i.test(src)) return src;
         return src.replace(/^\/+/, '');
       }
@@ -633,7 +633,7 @@
           }
         }
 
-        return CURATED_PRESELL['laptop'];
+        return CURATED_PRESELL['combo'];
       }
 
       function buildDestinationHref(baseTarget) {
@@ -676,7 +676,7 @@
       imgEl.alt = offer.title;
       imgEl.onerror = function () {
         this.onerror = null;
-        this.src = '/produto.png';
+        this.src = 'images/combo-main.jpg';
       };
 
       titleEl.textContent = offer.title;
